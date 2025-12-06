@@ -1,19 +1,23 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
+import { throttle } from '@/lib/utils';
 
 export function CompassRose() {
     const [rotation, setRotation] = useState(0);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            // Subtle rotation based on scroll position
-            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 360;
-            setRotation(scrollPercent / 4); // Gentle rotation
-        };
+    const handleScroll = useMemo(
+        () =>
+            throttle(() => {
+                const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 360;
+                setRotation(scrollPercent / 4);
+            }, 16), // ~60fps
+        []
+    );
 
+    useEffect(() => {
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    }, [handleScroll]);
 
     return (
         <div className="fixed bottom-8 left-8 z-40 pointer-events-none opacity-20 hover:opacity-40 transition-opacity">

@@ -1,6 +1,7 @@
 'use client';
-import React from "react";
+import React, { useState } from "react";
 import { cn } from "@/lib/utils";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 type TimelineItem = {
 	title: string;
@@ -13,9 +14,46 @@ type TimelineItem = {
 type TimelineProps = {
 	items: TimelineItem[];
 	className?: string;
+	/** Number of points to show before collapsing (default: 4) */
+	initialVisiblePoints?: number;
 };
 
-export function Timeline({ items, className }: TimelineProps) {
+function TimelineItemPoints({ points, initialVisible = 4 }: { points: string[]; initialVisible?: number }) {
+	const [isExpanded, setIsExpanded] = useState(false);
+	const hasMore = points.length > initialVisible;
+	const visiblePoints = isExpanded ? points : points.slice(0, initialVisible);
+
+	return (
+		<div className="mt-3">
+			<ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+				{visiblePoints.map((p, i) => (
+					<li key={i}>{p}</li>
+				))}
+			</ul>
+			{hasMore && (
+				<button
+					onClick={() => setIsExpanded(!isExpanded)}
+					className="mt-2 inline-flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors"
+					aria-expanded={isExpanded}
+				>
+					{isExpanded ? (
+						<>
+							<ChevronUp className="h-3 w-3" />
+							Show less
+						</>
+					) : (
+						<>
+							<ChevronDown className="h-3 w-3" />
+							Show {points.length - initialVisible} more
+						</>
+					)}
+				</button>
+			)}
+		</div>
+	);
+}
+
+export function Timeline({ items, className, initialVisiblePoints = 4 }: TimelineProps) {
 	return (
 		<div className={cn("relative", className)}>
 			<div className="absolute left-4 top-0 bottom-0 w-px bg-border md:left-5" />
@@ -36,11 +74,7 @@ export function Timeline({ items, className }: TimelineProps) {
 						) : null}
 						{item.meta ? <p className="mt-1 text-xs text-muted-foreground/70">{item.meta}</p> : null}
 						{item.points && item.points.length ? (
-							<ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-								{item.points.map((p, i) => (
-									<li key={i}>{p}</li>
-								))}
-							</ul>
+							<TimelineItemPoints points={item.points} initialVisible={initialVisiblePoints} />
 						) : null}
 					</li>
 				))}
@@ -48,5 +82,3 @@ export function Timeline({ items, className }: TimelineProps) {
 		</div>
 	);
 }
-
-

@@ -14,6 +14,7 @@ import { ThemeToggle } from "./theme-toggle";
 import React from "react";
 import { useEffect, useState } from "react";
 import { LanguageSwitcher } from "./language-switcher";
+import { EXTERNAL_LINKS } from "@/config/links";
 
 // Use absolute paths so links work from all pages
 const NAV_ITEMS = [
@@ -81,7 +82,7 @@ export function Navbar() {
                 </nav>
                 <div className="flex items-center gap-2">
                     <a
-                        href="https://drive.google.com/file/d/1gDm1_NtEtD6tkm20qCqGZmCbAIQPE3o2/view?usp=sharing"
+                        href={EXTERNAL_LINKS.cv}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hidden md:inline-flex"
@@ -118,7 +119,7 @@ export function Navbar() {
                                     </a>
                                 ))}
                                 <a
-                                    href="https://drive.google.com/file/d/1gDm1_NtEtD6tkm20qCqGZmCbAIQPE3o2/view?usp=sharing"
+                                    href={EXTERNAL_LINKS.cv}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="rounded-md px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground"

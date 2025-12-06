@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { formatCoordinate, GEO_CONSTANTS } from '@/lib/geo-utils';
 
 export function CursorGlow() {
     const pathname = usePathname();
@@ -24,18 +25,13 @@ export function CursorGlow() {
         const handleMouseMove = (e: MouseEvent) => {
             setPosition({ x: e.clientX, y: e.clientY });
 
-            // Calculate realistic coordinates based on mouse position
-            // Base coordinates: Lagos, Nigeria (6.5244° N, 3.3792° E)
-            const baseLatitude = 6.5244;
-            const baseLongitude = 3.3792;
-
             // Map mouse position to coordinate offsets (±0.5 degrees)
             const latOffset = ((e.clientY / window.innerHeight) - 0.5) * -1.0; // Inverted Y
             const lonOffset = ((e.clientX / window.innerWidth) - 0.5) * 1.0;
 
             setCoordinates({
-                lat: baseLatitude + latOffset,
-                lon: baseLongitude + lonOffset,
+                lat: GEO_CONSTANTS.baseLatitude + latOffset,
+                lon: GEO_CONSTANTS.baseLongitude + lonOffset,
             });
 
             setIsVisible(true);
@@ -58,18 +54,6 @@ export function CursorGlow() {
             document.removeEventListener('mouseleave', handleMouseLeave);
         };
     }, [isHomepage]);
-
-    const formatCoordinate = (value: number, isLat: boolean) => {
-        const degrees = Math.floor(Math.abs(value));
-        const minutesFloat = (Math.abs(value) - degrees) * 60;
-        const minutes = Math.floor(minutesFloat);
-        const seconds = Math.floor((minutesFloat - minutes) * 60);
-        const direction = isLat
-            ? (value >= 0 ? 'N' : 'S')
-            : (value >= 0 ? 'E' : 'W');
-
-        return `${degrees}°${minutes}'${seconds}"${direction}`;
-    };
 
     // Don't render if not on homepage, not in hero section, or not visible
     if (!isHomepage || !isInHeroSection || !isVisible) return null;

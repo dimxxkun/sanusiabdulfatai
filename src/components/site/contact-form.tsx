@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { AlertCircle, CheckCircle2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 
 const CONTACT_EMAIL = "work.abdulfatai@gmail.com";
 
@@ -140,7 +140,11 @@ export function ContactForm() {
                 className="w-full gap-2"
                 disabled={status === "loading"}
             >
-                <Send className="h-4 w-4" />
+                {status === "loading" ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                    <Send className="h-4 w-4" />
+                )}
                 {status === "loading" ? "Opening email..." : "Send Message"}
             </Button>
             {status === "success" && (

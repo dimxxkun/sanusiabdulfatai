@@ -1,0 +1,131 @@
+/* Print Stylesheet - Clean CV-style output */
+
+@media print {
+
+    /* Hide non-essential elements */
+    .skip-to-content,
+    nav,
+    .fixed,
+    footer nav,
+    .coordinate-grid,
+    .contour-bg::before,
+    .section-topglow::before,
+    button:not([type="submit"]),
+    [aria-label="Scroll to top"],
+    [aria-label="Open contact section"],
+    .maplibregl-map,
+    video,
+    iframe {
+        display: none !important;
+    }
+
+    /* Reset backgrounds for printing */
+    body,
+    main,
+    section,
+    .section-panel-1,
+    .section-panel-2 {
+        background: white !important;
+        color: black !important;
+    }
+
+    /* Typography adjustments */
+    body {
+        font-size: 11pt !important;
+        line-height: 1.4 !important;
+    }
+
+    h1 {
+        font-size: 22pt !important;
+        page-break-after: avoid;
+    }
+
+    h2 {
+        font-size: 16pt !important;
+        page-break-after: avoid;
+    }
+
+    h3 {
+        font-size: 13pt !important;
+        page-break-after: avoid;
+    }
+
+    /* Text colors for print */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    li,
+    span,
+    a {
+        color: black !important;
+    }
+
+    .text-muted-foreground {
+        color: #444 !important;
+    }
+
+    .text-primary {
+        color: #006666 !important;
+    }
+
+    /* Links show URL */
+    a[href^="http"]::after,
+    a[href^="mailto"]::after {
+        content: " (" attr(href) ")";
+        font-size: 9pt;
+        color: #666;
+    }
+
+    /* Card styling for print */
+    .card,
+    [class*="card"] {
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+        background: white !important;
+        page-break-inside: avoid;
+    }
+
+    /* Badges */
+    .badge,
+    [class*="badge"] {
+        border: 1px solid #999 !important;
+        background: #f5f5f5 !important;
+        color: black !important;
+    }
+
+    /* Page breaks */
+    section {
+        page-break-inside: avoid;
+    }
+
+    .page-break-before {
+        page-break-before: always;
+    }
+
+    /* Images */
+    img {
+        max-width: 100% !important;
+        page-break-inside: avoid;
+    }
+
+    /* Footer for print */
+    footer {
+        border-top: 1px solid #ccc !important;
+        padding-top: 10pt !important;
+    }
+
+    /* Set page margins */
+    @page {
+        margin: 0.75in;
+        size: letter;
+    }
+
+    /* First page */
+    @page :first {
+        margin-top: 0.5in;
+    }
+}

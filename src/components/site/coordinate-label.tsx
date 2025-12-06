@@ -1,5 +1,7 @@
 'use client';
 
+import { formatCoordinate } from '@/lib/geo-utils';
+
 interface CoordinateLabelProps {
     epsg?: string;
     lat?: number;
@@ -13,17 +15,6 @@ export function CoordinateLabel({
     lon = 3.3667,
     className = ""
 }: CoordinateLabelProps) {
-    const formatCoordinate = (value: number, isLat: boolean) => {
-        const degrees = Math.floor(Math.abs(value));
-        const minutes = Math.floor((Math.abs(value) - degrees) * 60);
-        const seconds = Math.floor(((Math.abs(value) - degrees) * 60 - minutes) * 60);
-        const direction = isLat
-            ? (value >= 0 ? 'N' : 'S')
-            : (value >= 0 ? 'E' : 'W');
-
-        return `${degrees}°${minutes}'${seconds}"${direction}`;
-    };
-
     return (
         <div className={`font-mono text-xs text-primary/40 select-none ${className}`}>
             <div className="flex flex-col gap-0.5">

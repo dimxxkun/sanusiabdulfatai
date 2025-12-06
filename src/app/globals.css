@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./gis-theme.css";
+@import "./print.css";
 
 /* Section theming utilities */
 :root {

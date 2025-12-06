@@ -23,6 +23,7 @@ import { CoordinateLabel } from "@/components/site/coordinate-label";
 import { CompassRose } from "@/components/site/compass-rose";
 import { ScaleBar } from "@/components/site/scale-bar";
 import { CursorGlow } from "@/components/site/cursor-glow";
+import { EXTERNAL_LINKS, INSIGHT_LINKS } from "@/config/links";
 
 // Lazy load below-the-fold components for better performance
 const TestimonialCarousel = dynamic(() => import("@/components/site/testimonial-carousel").then(mod => ({ default: mod.TestimonialCarousel })), {
@@ -42,22 +43,22 @@ const INSIGHTS = [
   {
     title: "Designing Resilient Utility Network Models",
     summary: "Lessons learned from building multi-hub IBEDC distribution models, plus tips for enforcing connectivity rules in ArcGIS Enterprise.",
-    link: "https://www.linkedin.com/pulse/designing-resilient-utility-network-models-sanusi",
-    date: "Oct 2025",
+    link: INSIGHT_LINKS.utilityNetworks,
+    date: "Coming Soon",
     category: "Utilities",
   },
   {
     title: "GeoAI for Rapid Disaster Assessment",
     summary: "Framework for combining SAR, multispectral imagery, and change detection for faster response in oil-spill and flood scenarios.",
-    link: "https://www.linkedin.com/pulse/geoai-rapid-disaster-assessment-sanusi",
-    date: "Sep 2025",
+    link: INSIGHT_LINKS.geoaiDisaster,
+    date: "Coming Soon",
     category: "GeoAI",
   },
   {
     title: "Modernizing Field Data Collection Playbooks",
     summary: "How Survey123, ArcGIS Field Maps, and QA automations reduced enumeration errors across 5 IBEDC business hubs.",
-    link: "https://www.linkedin.com/pulse/modernizing-field-data-collection-sanusi",
-    date: "Aug 2025",
+    link: INSIGHT_LINKS.fieldDataCollection,
+    date: "Coming Soon",
     category: "Field Ops",
   },
 ];
@@ -67,11 +68,11 @@ const structuredData = {
   "@type": "Person",
   name: "Sanusi Abdulfatai Oyewunmi",
   jobTitle: "Geospatial & Remote Sensing Specialist",
-  email: "work.abdulfatai@gmail.com",
-  url: "https://sanusi-abdulfatai.vercel.app",
+  email: EXTERNAL_LINKS.email,
+  url: EXTERNAL_LINKS.portfolioUrl,
   sameAs: [
-    "https://www.linkedin.com/in/abdulfatai-sanusi-26b320372/",
-    "https://github.com/dimxxkun",
+    EXTERNAL_LINKS.linkedin,
+    EXTERNAL_LINKS.github,
   ],
   worksFor: {
     "@type": "Organization",
@@ -125,7 +126,7 @@ export default function Home() {
                 </p>
                 <div className="mt-9 flex flex-wrap gap-3">
                   <a
-                    href="https://drive.google.com/file/d/1gDm1_NtEtD6tkm20qCqGZmCbAIQPE3o2/view?usp=sharing"
+                    href={EXTERNAL_LINKS.cv}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
@@ -491,67 +492,87 @@ export default function Home() {
 
       <Section id="certifications" title="Selected Training & Certifications" className="section-panel-1 section-topglow">
         <div className="space-y-6">
-          {/* 2025 Certifications */}
+          {/* 2025 Certifications - Grouped by Source */}
           <div>
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-foreground">2025</h3>
-            <ul className="space-y-2.5 text-sm text-muted-foreground">
-              <li className="flex items-start gap-2">
-                <span className="mt-1">•</span>
-                <span>
+            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-foreground">2025</h3>
+
+            {/* NASA Certifications */}
+            <div className="mb-4">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-xs font-medium text-primary/80 uppercase tracking-wide">NASA ARSET</span>
+                <div className="flex-1 h-px bg-border/40" />
+              </div>
+              <ul className="space-y-2 text-sm text-muted-foreground pl-3">
+                <li className="flex items-start gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-blue-500 flex-shrink-0" />
+                  <a href="https://drive.google.com/file/d/1ci-IKuKiK3GK5YygWQgqHpdiwNfuV6Wa/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
+                    Hyperspectral Data for Land and Coastal Systems <ExternalLink className="h-3 w-3" />
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Esri Certifications */}
+            <div className="mb-4">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-xs font-medium text-primary/80 uppercase tracking-wide">Esri Training</span>
+                <div className="flex-1 h-px bg-border/40" />
+              </div>
+              <ul className="space-y-2 text-sm text-muted-foreground pl-3">
+                <li className="flex items-start gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 flex-shrink-0" />
                   <a href="https://drive.google.com/file/d/1kIkOQBa05_tJrfB530xYTRCTGlZIF_lZ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
-                    Esri Users Conference West Africa <ExternalLink className="h-3 w-3" />
+                    Users Conference West Africa <ExternalLink className="h-3 w-3" />
                   </a>
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1">•</span>
-                <span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 flex-shrink-0" />
                   <a href="https://drive.google.com/file/d/1MFsQM1KbTLa8FXNosa-CtPfekv7Add9E/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
-                    Esri MOOC | Going Places with Spatial Analysis <ExternalLink className="h-3 w-3" />
+                    MOOC: Going Places with Spatial Analysis <ExternalLink className="h-3 w-3" />
                   </a>
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1">•</span>
-                <span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 flex-shrink-0" />
                   <a href="https://drive.google.com/file/d/1VuGYZ9b_QPDkXosabu2lddXhjeT5Rdix/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
-                    Esri MOOC | GIS for Climate Action <ExternalLink className="h-3 w-3" />
+                    MOOC: GIS for Climate Action <ExternalLink className="h-3 w-3" />
                   </a>
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1">•</span>
-                <span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 flex-shrink-0" />
                   <a href="https://drive.google.com/file/d/1MFsQM1KbTLa8FXNosa-CtPfekv7Add9E/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
-                    Esri MOOC | Make an Impact with Modern Geo Apps <ExternalLink className="h-3 w-3" />
+                    MOOC: Make an Impact with Modern Geo Apps <ExternalLink className="h-3 w-3" />
                   </a>
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1">•</span>
-                <span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 flex-shrink-0" />
                   <a href="https://www.esri.com/training/catalog/67a2388c892ceda507accec9/power-datadriven-decisions-with-arcgis-dashboards/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
-                    Training Seminar | Power Data-Driven Decisions with ArcGIS Dashboards <ExternalLink className="h-3 w-3" />
+                    Power Data-Driven Decisions with ArcGIS Dashboards <ExternalLink className="h-3 w-3" />
                   </a>
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1">•</span>
-                <span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 flex-shrink-0" />
                   <a href="https://www.esri.com/training/catalog/6791143fdc6bc2001a949d0c/designing-gis-applications-with-accessibility/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
-                    Training Seminar | Design GIS Applications with Accessibility <ExternalLink className="h-3 w-3" />
+                    Design GIS Applications with Accessibility <ExternalLink className="h-3 w-3" />
                   </a>
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1">•</span>
-                <span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Quantic Certifications */}
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-xs font-medium text-primary/80 uppercase tracking-wide">Quantic School</span>
+                <div className="flex-1 h-px bg-border/40" />
+              </div>
+              <ul className="space-y-2 text-sm text-muted-foreground pl-3">
+                <li className="flex items-start gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-purple-500 flex-shrink-0" />
                   <a href="https://drive.google.com/file/d/1jqd3DRKz8iLtF0Lpw808frYojfUfdZVt/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
-                    Quantic School of Business and Technology | Decision-Making with Analytics <ExternalLink className="h-3 w-3" />
+                    Decision-Making with Analytics <ExternalLink className="h-3 w-3" />
                   </a>
-                </span>
-              </li>
-            </ul>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* 2024-2023 Certifications */}

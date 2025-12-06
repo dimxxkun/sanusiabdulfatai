@@ -6,7 +6,7 @@ import { caseStudies } from "@/data/case-studies";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Clock } from "lucide-react";
 import { ScrollToTop } from "@/components/site/scroll-to-top";
 
 interface CaseStudyPageProps {
@@ -60,9 +60,15 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                             </Link>
                         </Button>
 
-                        <Badge variant="outline" className="text-xs">
-                            Case Study • {study.period}
-                        </Badge>
+                        <div className="flex items-center gap-3">
+                            <Badge variant="outline" className="text-xs">
+                                Case Study • {study.period}
+                            </Badge>
+                            <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                                <Clock className="h-3 w-3" />
+                                {study.readingTime}
+                            </span>
+                        </div>
                         <h1 className="text-4xl font-semibold tracking-tight">{study.title}</h1>
                         <p className="text-lg text-muted-foreground">{study.summary}</p>
                         <div className="flex flex-wrap gap-2">

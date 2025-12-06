@@ -6,6 +6,7 @@ export type CaseStudy = {
     summary: string;
     heroImage: string;
     tags: string[];
+    readingTime: string;
     impact: { label: string; value: string }[];
     body: { heading: string; content: string[] }[];
 };
@@ -20,6 +21,7 @@ export const caseStudies: CaseStudy[] = [
             "Modeled and published a utility network covering 5 business hubs, improving load-balancing decisions and engineering response time by 35%.",
         heroImage: "/projects/utility_network_publishing.png",
         tags: ["Utilities", "ArcGIS Enterprise", "Network Modeling", "Field Operations"],
+        readingTime: "4 min read",
         impact: [
             { label: "Assets mapped", value: "11k+" },
             { label: "Feeder uptime", value: "+18%" },
@@ -58,6 +60,7 @@ export const caseStudies: CaseStudy[] = [
             "Created a reusable workflow that combines SAR, multispectral imagery, and deep learning to detect oil spills and flood extents in under 4 hours.",
         heroImage: "/projects/oil_spill_assessment.png",
         tags: ["GeoAI", "Disaster Response", "Remote Sensing", "Python"],
+        readingTime: "5 min read",
         impact: [
             { label: "Assessment time", value: "-70%" },
             { label: "Detection accuracy", value: "92%" },
@@ -88,4 +91,3 @@ export const caseStudies: CaseStudy[] = [
         ],
     },
 ];
-

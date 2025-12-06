@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, FolderOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Project = {
@@ -122,55 +122,69 @@ export function ProjectsShowcase() {
             </div>
 
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {filteredProjects.map((project) => (
-                    <Card
-                        key={project.title}
-                        className="group border-border/50 transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 overflow-hidden"
-                    >
-                        <div className="relative h-48 w-full overflow-hidden">
-                            <Image
-                                src={project.image}
-                                alt={project.title}
-                                fill
-                                className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                loading="lazy"
-                            />
-                        </div>
-                        <CardContent className="p-6 space-y-3">
-                            <div className="flex items-center gap-2">
-                                <Badge variant="outline" className="text-xs font-normal">
-                                    {project.category}
-                                </Badge>
-                                {project.badge && (
-                                    <Badge variant="secondary" className="text-xs">
-                                        {project.badge}
-                                    </Badge>
-                                )}
+                {filteredProjects.length === 0 ? (
+                    <div className="col-span-full flex flex-col items-center justify-center py-16 text-center">
+                        <FolderOpen className="h-12 w-12 text-muted-foreground/40 mb-4" />
+                        <p className="text-muted-foreground">No projects in this category yet.</p>
+                        <Button
+                            variant="link"
+                            className="mt-2 text-primary"
+                            onClick={() => setActiveCategory("All")}
+                        >
+                            View all projects
+                        </Button>
+                    </div>
+                ) : (
+                    filteredProjects.map((project) => (
+                        <Card
+                            key={project.title}
+                            className="group border-border/50 transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 overflow-hidden"
+                        >
+                            <div className="relative h-48 w-full overflow-hidden">
+                                <Image
+                                    src={project.image}
+                                    alt={project.title}
+                                    fill
+                                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                    loading="lazy"
+                                />
                             </div>
-                            <h3 className="text-lg font-semibold">{project.title}</h3>
-                            <p className="text-sm text-muted-foreground">{project.description}</p>
-                            {project.links?.length ? (
-                                <div className="flex flex-wrap items-center gap-2 text-xs text-primary">
-                                    {project.links.map((link, index) => (
-                                        <div key={link.href} className="flex items-center gap-1">
-                                            {index > 0 && (
-                                                <span className="text-muted-foreground">•</span>
-                                            )}
-                                            <a
-                                                href={link.href}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1 hover:underline"
-                                            >
-                                                {link.label} <ExternalLink className="h-3 w-3" />
-                                            </a>
-                                        </div>
-                                    ))}
+                            <CardContent className="p-6 space-y-3">
+                                <div className="flex items-center gap-2">
+                                    <Badge variant="outline" className="text-xs font-normal">
+                                        {project.category}
+                                    </Badge>
+                                    {project.badge && (
+                                        <Badge variant="secondary" className="text-xs">
+                                            {project.badge}
+                                        </Badge>
+                                    )}
                                 </div>
-                            ) : null}
-                        </CardContent>
-                    </Card>
-                ))}
+                                <h3 className="text-lg font-semibold">{project.title}</h3>
+                                <p className="text-sm text-muted-foreground">{project.description}</p>
+                                {project.links?.length ? (
+                                    <div className="flex flex-wrap items-center gap-2 text-xs text-primary">
+                                        {project.links.map((link, index) => (
+                                            <div key={link.href} className="flex items-center gap-1">
+                                                {index > 0 && (
+                                                    <span className="text-muted-foreground">•</span>
+                                                )}
+                                                <a
+                                                    href={link.href}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-1 hover:underline"
+                                                >
+                                                    {link.label} <ExternalLink className="h-3 w-3" />
+                                                </a>
+                                            </div>
+                                        ))}
+                                    </div>
+                                ) : null}
+                            </CardContent>
+                        </Card>
+                    ))
+                )}
             </div>
 
             <Card className="border-border/50 overflow-hidden">

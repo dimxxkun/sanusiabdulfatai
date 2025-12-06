@@ -5,6 +5,7 @@ import { Navbar } from "@/components/site/navbar";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { LanguageProvider } from "@/components/site/language-provider";
 import { FloatingCTA } from "@/components/site/floating-cta";
+import { ReadingProgress } from "@/components/site/reading-progress";
 import { Analytics } from "@vercel/analytics/react";
 import { siteMetadata } from "@/config/metadata";
 
@@ -35,6 +36,7 @@ export default function RootLayout({
         <LanguageProvider>
           <ThemeProvider defaultTheme="dark">
             <Navbar />
+            <ReadingProgress />
             {children}
             <FloatingCTA />
             <Analytics />
@@ -44,3 +46,4 @@ export default function RootLayout({
     </html>
   );
 }
+
