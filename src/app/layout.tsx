@@ -7,6 +7,7 @@ import { LanguageProvider } from "@/components/site/language-provider";
 import { FloatingCTA } from "@/components/site/floating-cta";
 import { ReadingProgress } from "@/components/site/reading-progress";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteMetadata } from "@/config/metadata";
 
 const geistSans = Geist({
@@ -32,6 +33,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Preconnect to external resources for performance */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased scroll-smooth`}>
         <LanguageProvider>
           <ThemeProvider defaultTheme="dark">
@@ -40,6 +46,7 @@ export default function RootLayout({
             {children}
             <FloatingCTA />
             <Analytics />
+            <SpeedInsights />
           </ThemeProvider>
         </LanguageProvider>
       </body>
