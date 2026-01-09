@@ -19,6 +19,19 @@ type Project = {
 
 const projects: Project[] = [
     {
+        title: "Interactive 3D City Mesh",
+        description:
+            "Immersive 3D scene utilizing integrated mesh layers to simulate changing weather patterns. Includes responsive flood toggles and realistic lighting to demonstrate environmental impacts on the urban fabric.",
+        image: "/projects/interactive_3d_city_mesh.jpg",
+        category: "Environmental",
+        links: [
+            {
+                href: "https://3dmesh.vercel.app/",
+                label: "View 3D Scene",
+            },
+        ],
+    },
+    {
         title: "Solar Suitability Mapping",
         description:
             "GIS-based multi-criteria analysis for solar installation site selection in Akure and Ikorodu using Conditional Tool.",
