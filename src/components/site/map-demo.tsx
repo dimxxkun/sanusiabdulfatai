@@ -50,6 +50,7 @@ export function MapDemo() {
 
         const map = new maplibregl.Map({
             container: mapContainer.current,
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             style: MAP_STYLES.satellite as any,
             center: [4.5, 7.5],
             zoom: 6,
@@ -120,6 +121,7 @@ export function MapDemo() {
     const toggleMapStyle = () => {
         if (!mapInstance.current) return;
         const newStyle = mapStyle === 'street' ? 'satellite' : 'street';
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         mapInstance.current.setStyle(MAP_STYLES[newStyle] as any);
         setMapStyle(newStyle);
     };

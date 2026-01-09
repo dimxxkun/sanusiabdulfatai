@@ -11,7 +11,7 @@ import { ProjectsShowcase } from "@/components/site/projects-showcase";
 import { StatsGrid } from "@/components/site/stats-grid";
 import { Footer } from "@/components/site/footer";
 import { ContactForm } from "@/components/site/contact-form";
-import { Download, ChevronDown, Database, Satellite, Network, Code, Map, Layers, Globe, Users, Shield, ExternalLink, Trophy, Star, Crown, Linkedin, Mail, MapPin } from "lucide-react";
+import { Download, ChevronDown, Database, Satellite, Network, Code, Map, Layers, Globe, Users, Shield, ExternalLink, Trophy, Star, Crown, Linkedin, Mail } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Counter } from "@/components/site/counter";
 import { BackgroundGIS } from "@/components/site/background-gis";
@@ -21,7 +21,6 @@ import { TransText } from "@/components/site/translation";
 import { ScrollToTop } from "@/components/site/scroll-to-top";
 import { CoordinateLabel } from "@/components/site/coordinate-label";
 import { CompassRose } from "@/components/site/compass-rose";
-import { ScaleBar } from "@/components/site/scale-bar";
 import { CursorGlow } from "@/components/site/cursor-glow";
 import { EXTERNAL_LINKS, INSIGHT_LINKS } from "@/config/links";
 

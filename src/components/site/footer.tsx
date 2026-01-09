@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { EXTERNAL_LINKS } from "@/config/links";
 
@@ -17,9 +18,9 @@ export function Footer() {
 
 					{/* Navigation - Hidden on very small screens */}
 					<nav className="hidden sm:flex items-center gap-4">
-						<a href="/#about" className="hover:text-foreground transition-colors">Profile</a>
-						<a href="/#projects" className="hover:text-foreground transition-colors">Projects</a>
-						<a href="/#contact" className="hover:text-foreground transition-colors">Contact</a>
+						<Link href="/#about" className="hover:text-foreground transition-colors">Profile</Link>
+						<Link href="/#projects" className="hover:text-foreground transition-colors">Projects</Link>
+						<Link href="/#contact" className="hover:text-foreground transition-colors">Contact</Link>
 					</nav>
 
 					{/* Social Icons */}

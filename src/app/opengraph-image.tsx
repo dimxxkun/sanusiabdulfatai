@@ -110,7 +110,7 @@ export default async function Image() {
                                 background: 'rgba(0, 188, 212, 0.1)',
                             }}
                         >
-                            Esri YSA '25
+                            Esri YSA &apos;25
                         </div>
                         <div
                             style={{
@@ -126,7 +126,7 @@ export default async function Image() {
                         </div>
                     </div>
                 </div>
-            </div>
+            </div >
         ),
         {
             ...size,

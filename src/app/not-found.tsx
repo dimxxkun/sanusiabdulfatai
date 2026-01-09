@@ -11,7 +11,7 @@ export default function NotFound() {
                 Coordinates Not Found
             </h2>
             <p className="text-sm text-muted-foreground max-w-md mb-8">
-                The location you're looking for doesn't exist in our spatial database.
+                The location you&apos;re looking for doesn&apos;t exist in our spatial database.
                 It may have been moved, deleted, or never existed.
             </p>
             <div className="flex gap-3">
