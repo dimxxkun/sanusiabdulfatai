@@ -6,7 +6,7 @@ import { ThemeProvider } from "@/components/site/theme-provider";
 import { LanguageProvider } from "@/components/site/language-provider";
 import { FloatingCTA } from "@/components/site/floating-cta";
 import { ReadingProgress } from "@/components/site/reading-progress";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteMetadata } from "@/config/metadata";
 
