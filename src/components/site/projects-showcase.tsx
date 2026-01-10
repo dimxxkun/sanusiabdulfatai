@@ -162,7 +162,7 @@ export function ProjectsShowcase() {
                                     loading="lazy"
                                 />
                             </div>
-                            <CardContent className="p-6 space-y-3">
+                            <CardContent className="p-4 sm:p-6 space-y-3">
                                 <div className="flex items-center gap-2">
                                     <Badge variant="outline" className="text-xs font-normal">
                                         {project.category}
@@ -211,7 +211,7 @@ export function ProjectsShowcase() {
                             loading="lazy"
                         />
                     </div>
-                    <CardContent className="flex flex-col justify-center space-y-2 p-6">
+                    <CardContent className="flex flex-col justify-center space-y-2 p-4 sm:p-6">
                         <div className="flex items-center gap-2">
                             <Badge variant="outline" className="text-xs font-normal">
                                 Infrastructure

@@ -17,7 +17,7 @@ export function Section({ id, title, children, className }: SectionProps) {
 			id={id}
 			initial={reduceMotion ? undefined : { opacity: 0, y: 40 }}
 			whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-			viewport={{ once: true, amount: 0.2 }}
+			viewport={{ once: true, margin: "-100px" }}
 			transition={reduceMotion ? undefined : { duration: 0.6, ease: "easeOut" }}
 			className={cn("scroll-mt-24 py-16 md:py-24", className)}
 		>

@@ -109,10 +109,10 @@ export default function Home() {
           {/* Coordinate Label */}
           <CoordinateLabel className="absolute top-4 right-4 md:top-6 md:right-6" />
           <BackgroundGIS />
-          <div className="container mx-auto max-w-6xl px-6 py-28 md:py-36 min-h-[calc(100vh-56px)] flex items-center">
-            <div className="grid items-center gap-16 md:grid-cols-[1.2fr_.8fr]">
-              <div>
-                <h1 className="text-5xl font-semibold tracking-tight md:text-7xl">
+          <div className="container mx-auto max-w-6xl px-6 py-20 md:py-36 min-h-[calc(100vh-56px)] flex items-center">
+            <div className="grid items-center gap-12 md:gap-16 md:grid-cols-[1.2fr_.8fr]">
+              <div className="order-2 md:order-1">
+                <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl md:text-7xl">
                   <span className="block">Abdulfatai</span>
                   <span className="block bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">Sanusi</span>
                 </h1>
@@ -143,8 +143,8 @@ export default function Home() {
                   </a>
                 </div>
               </div>
-              <div className="flex justify-center md:justify-end">
-                <div className="relative h-56 w-56 overflow-hidden rounded-full ring-1 ring-border shadow-[0_0_40px_-24px_theme(colors.primary/25)] md:h-80 md:w-80">
+              <div className="flex justify-center md:justify-end order-1 md:order-2">
+                <div className="relative h-48 w-48 sm:h-56 sm:w-56 md:h-80 md:w-80 overflow-hidden rounded-full ring-1 ring-border shadow-[0_0_40px_-24px_theme(colors.primary/25)]">
                   <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/20 via-white/30 to-transparent opacity-70 blur-3xl dark:from-primary/50 dark:via-primary/10" />
                   <div className="absolute inset-[6%] rounded-full border border-white/60 dark:border-white/10" />
                   <Image
@@ -152,7 +152,7 @@ export default function Home() {
                     alt="Abdulfatai Sanusi"
                     fill
                     className="relative z-10 object-cover"
-                    sizes="(max-width: 768px) 224px, 320px"
+                    sizes="(max-width: 768px) 192px, 320px"
                     priority
                   />
                 </div>

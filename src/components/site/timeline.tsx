@@ -59,7 +59,7 @@ export function Timeline({ items, className, initialVisiblePoints = 4 }: Timelin
 			<div className="absolute left-4 top-0 bottom-0 w-px bg-border md:left-5" />
 			<ul className="space-y-8">
 				{items.map((item, idx) => (
-					<li key={idx} className="relative pl-10 md:pl-12">
+					<li key={idx} className="relative pl-6 sm:pl-10 md:pl-12">
 						<span className="absolute left-3 top-1 inline-flex h-3.5 w-3.5 -translate-x-1/2 items-center justify-center rounded-full bg-primary/20 ring-2 ring-primary md:left-4">
 							<span className="h-1.5 w-1.5 rounded-full bg-primary" />
 						</span>
