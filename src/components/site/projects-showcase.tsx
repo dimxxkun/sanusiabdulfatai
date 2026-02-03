@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink, FolderOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "./language-provider";
 
 type Project = {
     title: string;
@@ -109,6 +110,17 @@ const filters = ["All", "Utilities", "Energy", "Environmental", "Research", "Edu
 
 export function ProjectsShowcase() {
     const [activeCategory, setActiveCategory] = useState("All");
+    const { t } = useLanguage();
+
+    // Filter labels with translation keys
+    const filterLabels: Record<string, string> = {
+        "All": t("allProjects"),
+        "Utilities": t("utilities"),
+        "Energy": t("energy"),
+        "Environmental": t("environmental"),
+        "Research": t("research"),
+        "Education": "Education",
+    };
 
     const filteredProjects = useMemo(() => {
         if (activeCategory === "All") return projects;
@@ -129,7 +141,7 @@ export function ProjectsShowcase() {
                         )}
                         onClick={() => setActiveCategory(filter)}
                     >
-                        {filter}
+                        {filterLabels[filter] || filter}
                     </Button>
                 ))}
             </div>
@@ -138,13 +150,13 @@ export function ProjectsShowcase() {
                 {filteredProjects.length === 0 ? (
                     <div className="col-span-full flex flex-col items-center justify-center py-16 text-center">
                         <FolderOpen className="h-12 w-12 text-muted-foreground/40 mb-4" />
-                        <p className="text-muted-foreground">No projects in this category yet.</p>
+                        <p className="text-muted-foreground">{t("noProjectsCategory")}</p>
                         <Button
                             variant="link"
                             className="mt-2 text-primary"
                             onClick={() => setActiveCategory("All")}
                         >
-                            View all projects
+                            {t("viewAllProjects")}
                         </Button>
                     </div>
                 ) : (
@@ -158,6 +170,7 @@ export function ProjectsShowcase() {
                                     src={project.image}
                                     alt={project.title}
                                     fill
+                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                                     loading="lazy"
                                 />
@@ -207,6 +220,7 @@ export function ProjectsShowcase() {
                             src="/projects/infrastructure_optimization.png"
                             alt="Infrastructure Optimization & Integration"
                             fill
+                            sizes="(max-width: 768px) 100vw, 50vw"
                             className="object-cover"
                             loading="lazy"
                         />

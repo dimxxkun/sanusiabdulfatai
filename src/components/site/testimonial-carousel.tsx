@@ -5,25 +5,30 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { testimonials } from "@/data/testimonials";
+import { useLanguage } from "@/components/site/language-provider";
+import { testimonialsContent, testimonialsLabels } from "@/data/content";
 
 // Auto-slide interval constant for better maintainability
 const CAROUSEL_INTERVAL = 5000;
 
 export function TestimonialCarousel() {
+    const { language } = useLanguage();
+    const testimonials = testimonialsContent[language];
+    const labels = testimonialsLabels[language];
+
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
     const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
     const nextSlide = useCallback(() => {
         setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
-    }, []);
+    }, [testimonials.length]);
 
     const prevSlide = useCallback(() => {
         setCurrentIndex((prevIndex) =>
             prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1
         );
-    }, []);
+    }, [testimonials.length]);
 
     // Keyboard navigation handler
     const handleKeyDown = useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -75,7 +80,7 @@ export function TestimonialCarousel() {
             role="region"
             aria-roledescription="carousel"
             aria-live="polite"
-            aria-label={`Testimonial ${currentIndex + 1} of ${testimonials.length}`}
+            aria-label={`${labels.goToTestimonial} ${currentIndex + 1} / ${testimonials.length}`}
         >
             <div className="overflow-hidden">
                 <div
@@ -115,7 +120,7 @@ export function TestimonialCarousel() {
                                                         .join("")}
                                                 </div>
                                                 <div className="text-xs uppercase tracking-wide text-muted-foreground">
-                                                    Reference
+                                                    {labels.reference}
                                                 </div>
                                             </div>
                                             <span className="text-base font-semibold text-primary">
@@ -151,7 +156,7 @@ export function TestimonialCarousel() {
                     size="icon"
                     onClick={prevSlide}
                     className="h-10 w-10 rounded-full border-primary/20 hover:bg-primary/10 hover:text-primary"
-                    aria-label="Previous testimonial"
+                    aria-label={labels.previousTestimonial}
                 >
                     <ChevronLeft className="h-5 w-5" />
                 </Button>
@@ -167,7 +172,7 @@ export function TestimonialCarousel() {
                                     ? "w-6 bg-primary"
                                     : "bg-primary/20 hover:bg-primary/40"
                             )}
-                            aria-label={`Go to testimonial ${index + 1}`}
+                            aria-label={`${labels.goToTestimonial} ${index + 1}`}
                         />
                     ))}
                 </div>
@@ -177,7 +182,7 @@ export function TestimonialCarousel() {
                     size="icon"
                     onClick={nextSlide}
                     className="h-10 w-10 rounded-full border-primary/20 hover:bg-primary/10 hover:text-primary"
-                    aria-label="Next testimonial"
+                    aria-label={labels.nextTestimonial}
                 >
                     <ChevronRight className="h-5 w-5" />
                 </Button>

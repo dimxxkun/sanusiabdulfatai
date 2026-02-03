@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { caseStudies } from "@/data/case-studies";
@@ -6,8 +8,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { ScrollToTop } from "@/components/site/scroll-to-top";
+import { useLanguage } from "@/components/site/language-provider";
 
 export default function CaseStudiesIndex() {
+    const { t } = useLanguage();
+
     return (
         <main className="bg-background">
             {/* Hero Section with GIS Theme */}
@@ -18,16 +23,16 @@ export default function CaseStudiesIndex() {
                     <Button asChild variant="ghost" className="mb-6 -ml-4">
                         <Link href="/" className="inline-flex items-center gap-2">
                             <ArrowLeft className="h-4 w-4" />
-                            Back to Portfolio
+                            {t("backToPortfolio")}
                         </Link>
                     </Button>
 
                     <Badge variant="outline" className="text-xs">
-                        Portfolio Deep Dives
+                        {t("portfolioDeepDives")}
                     </Badge>
-                    <h1 className="mt-3 text-4xl font-semibold tracking-tight">Case Studies</h1>
+                    <h1 className="mt-3 text-4xl font-semibold tracking-tight">{t("caseStudies")}</h1>
                     <p className="mt-3 max-w-3xl text-muted-foreground">
-                        Selected engagements where I led end-to-end GIS, GeoAI, and enterprise deployments—highlighting the approach, workflows, and measurable outcomes.
+                        {t("caseStudiesDescription")}
                     </p>
                 </div>
             </section>
@@ -66,7 +71,7 @@ export default function CaseStudiesIndex() {
 
                                 {/* View case study link */}
                                 <div className="pt-2 flex items-center gap-2 text-sm font-medium text-primary">
-                                    <span>View details</span>
+                                    <span>{t("viewDetails")}</span>
                                     <ExternalLink className="h-4 w-4" />
                                 </div>
                             </CardContent>
@@ -79,3 +84,4 @@ export default function CaseStudiesIndex() {
         </main>
     );
 }
+

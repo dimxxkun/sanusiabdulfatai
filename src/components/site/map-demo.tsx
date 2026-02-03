@@ -5,6 +5,7 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Layers, ZoomIn, ZoomOut, Navigation, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "./language-provider";
 
 const DEMO_COORDS = [
     { lng: 3.3792, lat: 6.5244, label: "Lagos HQ", color: "#38cfd6" },
@@ -44,6 +45,7 @@ export function MapDemo() {
     const [mapStyle, setMapStyle] = useState<'street' | 'satellite'>('satellite');
     const [currentCoords, setCurrentCoords] = useState({ lng: 4.5, lat: 7.5 });
     const [showCoords, setShowCoords] = useState(false);
+    const { t } = useLanguage();
 
     useEffect(() => {
         if (!mapContainer.current || mapInstance.current) return;
@@ -142,10 +144,10 @@ export function MapDemo() {
                 <div>
                     <div className="flex items-center gap-2">
                         <MapPin className="h-4 w-4 text-primary" />
-                        <p className="text-sm font-medium text-primary">Interactive GIS Demo</p>
+                        <p className="text-sm font-medium text-primary">{t("interactiveGISDemo")}</p>
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
-                        Sample AOIs from disaster assessment & utility planning work
+                        {t("sampleAOIs")}
                     </p>
                 </div>
                 <Button
@@ -155,7 +157,7 @@ export function MapDemo() {
                     className="text-xs"
                 >
                     <Layers className="h-3 w-3 mr-1" />
-                    {mapStyle === 'street' ? 'Satellite' : 'Street'}
+                    {mapStyle === 'street' ? t("satellite") : t("street")}
                 </Button>
             </div>
 
@@ -209,7 +211,7 @@ export function MapDemo() {
 
                 {/* Legend */}
                 <div className="absolute bottom-3 right-3 bg-background/95 backdrop-blur-sm border border-border/40 rounded-md px-3 py-2 shadow-lg">
-                    <div className="text-[10px] font-mono text-muted-foreground mb-1">PROJECT SITES</div>
+                    <div className="text-[10px] font-mono text-muted-foreground mb-1">{t("projectSites")}</div>
                     {DEMO_COORDS.map((point, i) => (
                         <div key={i} className="flex items-center gap-2 text-xs">
                             <div

@@ -5,9 +5,11 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Mail, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/components/site/language-provider";
 
 export function FloatingCTA() {
     const [isVisible, setIsVisible] = useState(false);
+    const { t } = useLanguage();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -32,7 +34,7 @@ export function FloatingCTA() {
             >
                 <Link href="#contact" className="flex items-center gap-2">
                     <MessageCircle className="h-4 w-4" />
-                    Let&apos;s collaborate
+                    {t("letsCollaborate")}
                 </Link>
             </Button>
 

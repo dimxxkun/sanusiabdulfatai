@@ -17,7 +17,7 @@ export function ProjectCard({ title, description, imageSrc, stack = [], classNam
 		<Card className={cn("overflow-hidden", className)}>
 			{imageSrc ? (
 				<div className="relative h-40 w-full">
-					<Image src={imageSrc} alt={title} fill className="object-cover" />
+					<Image src={imageSrc} alt={title} fill className="object-cover" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
 				</div>
 			) : (
 				<div className="h-40 w-full bg-muted" />

@@ -15,23 +15,25 @@ import React from "react";
 import { useEffect, useState } from "react";
 import { LanguageSwitcher } from "./language-switcher";
 import { EXTERNAL_LINKS } from "@/config/links";
-
-// Use absolute paths so links work from all pages
-const NAV_ITEMS = [
-    { href: "/#home", label: "Home" },
-    { href: "/#about", label: "About" },
-    { href: "/#experience", label: "Experience" },
-    { href: "/#projects", label: "Projects" },
-    { href: "/#education", label: "Education" },
-    { href: "/#certifications", label: "Certifications" },
-    { href: "/#achievement", label: "Achievement" },
-    { href: "/#testimonials", label: "Testimonials" },
-    { href: "/#stats", label: "Stats" },
-    { href: "/#contact", label: "Contact" },
-];
+import { useLanguage } from "./language-provider";
 
 export function Navbar() {
     const [activeSection, setActiveSection] = useState("/#home");
+    const { t } = useLanguage();
+
+    // Navigation items with translation keys
+    const NAV_ITEMS = [
+        { href: "/#home", labelKey: "home" },
+        { href: "/#about", labelKey: "about" },
+        { href: "/#experience", labelKey: "experience" },
+        { href: "/#projects", labelKey: "projects" },
+        { href: "/#education", labelKey: "education" },
+        { href: "/#certifications", labelKey: "certifications" },
+        { href: "/#achievement", labelKey: "achievement" },
+        { href: "/#testimonials", labelKey: "testimonials" },
+        { href: "/#stats", labelKey: "stats" },
+        { href: "/#contact", labelKey: "contact" },
+    ];
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -54,6 +56,7 @@ export function Navbar() {
         });
 
         return () => observer.disconnect();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     return (
@@ -76,7 +79,7 @@ export function Navbar() {
                                     : "text-foreground/70 hover:text-foreground"
                             )}
                         >
-                            {item.label}
+                            {t(item.labelKey)}
                         </a>
                     ))}
                 </nav>
@@ -88,7 +91,7 @@ export function Navbar() {
                         className="hidden md:inline-flex"
                     >
                         <Button size="sm" variant="secondary">
-                            Download CV
+                            {t("downloadCV")}
                         </Button>
                     </a>
                     <LanguageSwitcher />
@@ -103,7 +106,7 @@ export function Navbar() {
                         </SheetTrigger>
                         <SheetContent side="right">
                             <SheetHeader>
-                                <SheetTitle>Navigate</SheetTitle>
+                                <SheetTitle>{t("navigate")}</SheetTitle>
                             </SheetHeader>
                             <div className="mt-6 grid gap-2">
                                 {NAV_ITEMS.map((item) => (
@@ -115,7 +118,7 @@ export function Navbar() {
                                             activeSection === item.href ? "bg-accent/40 font-medium" : ""
                                         )}
                                     >
-                                        {item.label}
+                                        {t(item.labelKey)}
                                     </a>
                                 ))}
                                 <a
@@ -124,7 +127,7 @@ export function Navbar() {
                                     rel="noopener noreferrer"
                                     className="rounded-md px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground"
                                 >
-                                    Download CV
+                                    {t("downloadCV")}
                                 </a>
                             </div>
                         </SheetContent>

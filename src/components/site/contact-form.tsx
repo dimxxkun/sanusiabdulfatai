@@ -6,10 +6,12 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { useLanguage } from "./language-provider";
 
 const CONTACT_EMAIL = "work.abdulfatai@gmail.com";
 
 export function ContactForm() {
+    const { t } = useLanguage();
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -32,14 +34,14 @@ export function ContactForm() {
             const next = { ...prev };
             if (field === "email") {
                 if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-                    next.email = "Enter a valid email address.";
+                    next.email = t("validEmail");
                 } else {
                     delete next.email;
                 }
             }
             if (field === "message") {
                 if (!value.trim()) {
-                    next.message = "Please include a short message.";
+                    next.message = t("includeMessage");
                 } else {
                     delete next.message;
                 }
@@ -51,10 +53,10 @@ export function ContactForm() {
     const validateForm = () => {
         const nextErrors: typeof errors = {};
         if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-            nextErrors.email = "Enter a valid email address.";
+            nextErrors.email = t("validEmail");
         }
         if (!formData.message.trim()) {
-            nextErrors.message = "Please include a short message.";
+            nextErrors.message = t("includeMessage");
         }
         setErrors(nextErrors);
         return Object.keys(nextErrors).length === 0;
@@ -63,7 +65,7 @@ export function ContactForm() {
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (!validateForm()) {
-            setErrorMessage("Please fix the highlighted fields.");
+            setErrorMessage(t("fixFields"));
             setStatus("error");
             return;
         }
@@ -89,17 +91,17 @@ export function ContactForm() {
     return (
         <form className="space-y-5" onSubmit={handleSubmit}>
             <div className="space-y-2">
-                <Label htmlFor="name">Your Name</Label>
+                <Label htmlFor="name">{t("yourName")}</Label>
                 <Input
                     id="name"
                     name="name"
-                    placeholder="Enter your name"
+                    placeholder={t("enterYourName")}
                     value={formData.name}
                     onChange={handleChange}
                 />
             </div>
             <div className="space-y-2">
-                <Label htmlFor="email">Email Address</Label>
+                <Label htmlFor="email">{t("emailAddress")}</Label>
                 <Input
                     id="email"
                     name="email"
@@ -115,11 +117,11 @@ export function ContactForm() {
                 )}
             </div>
             <div className="space-y-2">
-                <Label htmlFor="message">Message</Label>
+                <Label htmlFor="message">{t("message")}</Label>
                 <Textarea
                     id="message"
                     name="message"
-                    placeholder="Share a bit about your project or question..."
+                    placeholder={t("messagePlaceholder")}
                     rows={5}
                     value={formData.message}
                     onChange={handleChange}
@@ -131,7 +133,7 @@ export function ContactForm() {
                     {errors.message ? (
                         <span className="text-red-500">{errors.message}</span>
                     ) : (
-                        <span>Share context or timelines if you have them.</span>
+                        <span>{t("shareContext")}</span>
                     )}
                 </div>
             </div>
@@ -145,12 +147,12 @@ export function ContactForm() {
                 ) : (
                     <Send className="h-4 w-4" />
                 )}
-                {status === "loading" ? "Opening email..." : "Send Message"}
+                {status === "loading" ? t("openingEmail") : t("sendMessageBtn")}
             </Button>
             {status === "success" && (
                 <p className="flex items-center justify-center gap-2 text-sm text-green-500" role="status" aria-live="polite">
                     <CheckCircle2 className="h-4 w-4" />
-                    Thanks! Your email app should be open—send it whenever you&apos;re ready.
+                    {t("thankYouEmail")}
                 </p>
             )}
             {status === "error" && errorMessage && (

@@ -1,16 +1,20 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { EXTERNAL_LINKS } from "@/config/links";
+import { useLanguage } from "./language-provider";
 
 export function Footer() {
+	const { t } = useLanguage();
 	return (
 		<footer className="mt-20 border-t">
 			<div className="container mx-auto px-4 py-8">
 				<div className="flex flex-col items-center gap-6 text-sm text-muted-foreground md:flex-row md:justify-between">
 					{/* Copyright & Coordinates */}
 					<div className="flex flex-col items-center gap-1 text-center md:items-start md:text-left">
-						<p>© {new Date().getFullYear()} Abdulfatai Sanusi. All rights reserved.</p>
+						<p>© {new Date().getFullYear()} Abdulfatai Sanusi. {t("allRightsReserved")}</p>
 						<p className="text-xs font-mono text-muted-foreground/60 hidden sm:block">
 							WGS 84 / UTM Zone 31N | EPSG:32631
 						</p>
@@ -18,9 +22,9 @@ export function Footer() {
 
 					{/* Navigation - Hidden on very small screens */}
 					<nav className="hidden sm:flex items-center gap-4">
-						<Link href="/#about" className="hover:text-foreground transition-colors">Profile</Link>
-						<Link href="/#projects" className="hover:text-foreground transition-colors">Projects</Link>
-						<Link href="/#contact" className="hover:text-foreground transition-colors">Contact</Link>
+						<Link href="/#about" className="hover:text-foreground transition-colors">{t("profile")}</Link>
+						<Link href="/#projects" className="hover:text-foreground transition-colors">{t("projects")}</Link>
+						<Link href="/#contact" className="hover:text-foreground transition-colors">{t("contact")}</Link>
 					</nav>
 
 					{/* Social Icons */}
