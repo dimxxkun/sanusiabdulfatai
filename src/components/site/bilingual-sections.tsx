@@ -261,6 +261,12 @@ export function CertificationsSection() {
                                 {content.decisionMaking} <ExternalLink className="h-3 w-3" />
                             </a>
                         </li>
+                        <li className="flex items-start gap-2">
+                            <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-purple-500 flex-shrink-0" />
+                            <a href="https://drive.google.com/file/d/1TLyKp_6m3CeOD5EhcTfykqXl1ExeuTpC/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
+                                {content.biInAction} <ExternalLink className="h-3 w-3" />
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
